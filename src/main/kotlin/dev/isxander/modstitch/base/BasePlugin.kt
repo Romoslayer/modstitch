@@ -3,6 +3,7 @@ package dev.isxander.modstitch.base
 import dev.isxander.modstitch.ModstitchExtensionPlugin
 import dev.isxander.modstitch.util.Platform
 import dev.isxander.modstitch.PlatformPlugin
+import dev.isxander.modstitch.base.forgegradle.BaseForgeGradleImpl
 import dev.isxander.modstitch.base.loom.BaseLoomImpl
 import dev.isxander.modstitch.base.loom.LoomType
 import dev.isxander.modstitch.base.moddevgradle.BaseModDevGradleImpl
@@ -17,6 +18,7 @@ class BasePlugin : ModstitchExtensionPlugin("base", platforms) {
             Platform.LoomRemap to BaseLoomImpl(LoomType.Remap),
             Platform.MDG to BaseModDevGradleImpl(MDGType.Regular),
             Platform.MDGLegacy to BaseModDevGradleImpl(MDGType.Legacy),
+            Platform.ForgeGradle to BaseForgeGradleImpl(),
         )
     }
 }

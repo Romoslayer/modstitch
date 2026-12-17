@@ -4,6 +4,7 @@ import dev.isxander.modstitch.ModstitchExtensionPlugin
 import dev.isxander.modstitch.PlatformPlugin
 import dev.isxander.modstitch.base.loom.LoomType
 import dev.isxander.modstitch.base.moddevgradle.MDGType
+import dev.isxander.modstitch.shadow.forgegradle.ShadowForgeGradleImpl
 import dev.isxander.modstitch.shadow.loom.ShadowLoomImpl
 import dev.isxander.modstitch.shadow.moddevgradle.ShadowModdevgradleImpl
 import dev.isxander.modstitch.util.Platform
@@ -15,6 +16,7 @@ class ShadowPlugin : ModstitchExtensionPlugin("shadow", platforms) {
             Platform.LoomRemap to ShadowLoomImpl(LoomType.Remap),
             Platform.MDG to ShadowModdevgradleImpl(MDGType.Regular),
             Platform.MDGLegacy to ShadowModdevgradleImpl(MDGType.Legacy),
+            Platform.ForgeGradle to ShadowForgeGradleImpl(),
 
             )
 

@@ -6,7 +6,9 @@ enum class Platform(val friendlyName: String, val modManifest: String) {
     Loom("fabric-loom", "fabric.mod.json"),
     LoomRemap("fabric-loom-remap", "fabric.mod.json"),
     MDG("moddevgradle", "META-INF/neoforge.mods.toml"),
-    MDGLegacy("moddevgradle-legacy", "META-INF/mods.toml");
+    MDGLegacy("moddevgradle-legacy", "META-INF/mods.toml"),
+    /** ForgeGradle 7, for Forge on unobfuscated Minecraft (26.1 and newer). */
+    ForgeGradle("forgegradle", "META-INF/mods.toml");
 
     val isModDevGradle: Boolean
         get() = this in listOf(MDG, MDGLegacy)
@@ -14,6 +16,8 @@ enum class Platform(val friendlyName: String, val modManifest: String) {
         get() = this == MDG
     val isModDevGradleLegacy: Boolean
         get() = this == MDGLegacy
+    val isForgeGradle: Boolean
+        get() = this == ForgeGradle
     val isLoom: Boolean
         get() = this in listOf(Loom, LoomRemap)
     val isLoomRemap: Boolean

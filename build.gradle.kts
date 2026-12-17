@@ -54,6 +54,7 @@ dependencies {
     implementation(plugin("fabric-loom", prop = "deps.loom"))
     implementation(plugin("net.neoforged.moddev", prop = "deps.moddevgradle"))
     implementation(plugin("net.neoforged.moddev.legacyforge", prop = "deps.moddevgradle"))
+    implementation(plugin("net.minecraftforge.gradle", prop = "deps.forgegradle"))
     implementation(plugin("me.modmuss50.mod-publish-plugin", prop = "deps.mpp"))
     implementation(plugin("com.gradleup.shadow", prop = "deps.shadow"))
 

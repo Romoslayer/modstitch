@@ -1,6 +1,7 @@
 package dev.isxander.modstitch.base.extensions
 
 import dev.isxander.modstitch.base.*
+import dev.isxander.modstitch.base.forgegradle.BaseForgeGradleExtension
 import dev.isxander.modstitch.base.loom.BaseLoomExtension
 import dev.isxander.modstitch.base.moddevgradle.BaseModDevGradleExtension
 import dev.isxander.modstitch.util.*
@@ -28,6 +29,7 @@ interface ModstitchExtension {
      * - When target platform is `loom`, this property is equivalent to `loom.fabricLoaderVersion`.
      * - When target platform is `moddevgradle`, this property is equivalent to `moddevgradle.neoForgeVersion`.
      * - When target platform is `moddevgradle-legacy`, this property is equivalent to `moddevgradle.forgeVersion`.
+     * - When target platform is `forgegradle`, this property is equivalent to `forgegradle.forgeVersion`.
      */
     val modLoaderVersion: Property<String>
 
@@ -192,6 +194,8 @@ interface ModstitchExtension {
     val isModDevGradleRegular: Boolean
     /** Whether the active platform is ModDevGradle Legacy. */
     val isModDevGradleLegacy: Boolean
+    /** Whether the active platform is ForgeGradle (Forge on unobfuscated Minecraft). */
+    val isForgeGradle: Boolean
 
     /**
      * The jar task that will produce the final, production jar file for the platform.
@@ -213,6 +217,12 @@ interface ModstitchExtension {
      */
     fun moddevgradle(action: Action<BaseModDevGradleExtension>) {}
 
+    /**
+     * Configures the ForgeGradle extension.
+     * The action is only executed if the active platform is ForgeGradle.
+     */
+    fun forgegradle(action: Action<BaseForgeGradleExtension>) {}
+
     val templatesSourceDirectorySet: SourceDirectorySet
 
     /**
@@ -232,6 +242,7 @@ open class ModstitchExtensionImpl @Inject constructor(
         Platform.Loom, Platform.LoomRemap -> project.extensions.getByType<BaseLoomExtension>().fabricLoaderVersion
         Platform.MDG -> project.extensions.getByType<BaseModDevGradleExtension>().neoForgeVersion
         Platform.MDGLegacy -> project.extensions.getByType<BaseModDevGradleExtension>().forgeVersion
+        Platform.ForgeGradle -> project.extensions.getByType<BaseForgeGradleExtension>().forgeVersion
     }
 
     override val minecraftVersion = objects.property<String>()
@@ -298,9 +309,12 @@ open class ModstitchExtensionImpl @Inject constructor(
         get() = platform.isModDevGradleRegular
     override val isModDevGradleLegacy: Boolean
         get() = platform.isModDevGradleLegacy
+    override val isForgeGradle: Boolean
+        get() = platform.isForgeGradle
 
     override fun loom(action: Action<BaseLoomExtension>) = platformExtension(action)
     override fun moddevgradle(action: Action<BaseModDevGradleExtension>) = platformExtension(action)
+    override fun forgegradle(action: Action<BaseForgeGradleExtension>) = platformExtension(action)
 
     private inline fun <reified T : Any> platformExtension(action: Action<T>) {
         val platformExtension = plugin.platformExtension
